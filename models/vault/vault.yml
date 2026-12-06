@@ -1,0 +1,77 @@
+version: 2
+
+models:
+  - name: hub_customer
+    description: "Hub of unique customers (business key: customer_id)."
+    columns:
+      - name: customer_hk
+        data_tests:
+          - unique
+          - not_null
+      - name: customer_id
+        data_tests:
+          - unique
+          - not_null
+  - name: hub_product
+    description: "Hub of unique products (business key: product_id)."
+    columns:
+      - name: product_hk
+        data_tests:
+          - unique
+          - not_null
+      - name: product_id
+        data_tests:
+          - unique
+          - not_null
+  - name: link_order_line
+    description: "Link connecting customer, product and order line."
+    columns:
+      - name: order_line_hk
+        data_tests:
+          - unique
+          - not_null
+      - name: customer_hk
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('hub_customer')
+                field: customer_hk
+      - name: product_hk
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('hub_product')
+                field: product_hk
+  - name: sat_customer
+    description: "Descriptive attributes of customers."
+    columns:
+      - name: customer_hk
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('hub_customer')
+                field: customer_hk
+  - name: sat_product
+    description: "Descriptive attributes of products."
+    columns:
+      - name: product_hk
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('hub_product')
+                field: product_hk
+  - name: sat_order_line
+    description: "Descriptive attributes and measures of each order line."
+    columns:
+      - name: order_line_hk
+        data_tests:
+          - unique
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('link_order_line')
+                field: order_line_hk
