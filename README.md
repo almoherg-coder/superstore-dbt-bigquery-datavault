@@ -17,7 +17,8 @@ A small analytics project that turns the Superstore sales data into a tested, do
 BigQuery, dbt Core (dbt-bigquery), SQL, Data Vault 2.0 modeling, dimensional modeling (star schema), dbt tests and generated documentation, Git, Python.
 
 ## Data quality
-- 11 models and 35 data tests (`unique`, `not_null`, `relationships`), all passing.
+- 11 models and 37 data tests (`unique`, `not_null`, `relationships` and two custom SQL tests), all passing.
+- `dim_customer` keeps one row per customer, using the version from the most recent order. A custom test checks that total sales in the star schema match staging.
 - Row counts are checked across layers: 9,994 order lines, 793 customers, 1,862 products.
 - Finding: 32 product IDs have more than one name or category in the source. The satellite keeps every version, and `dim_product` keeps the version from the most recent order so there is one row per product. The raw data is never modified.
 
